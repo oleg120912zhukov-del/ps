@@ -20,7 +20,7 @@ jobs:
       - name: Restore project and apply compatibility fixes
         shell: bash
         run: |
-          unzip -o PSYKHUSHKA_Godot4_Android_ready.zip -d .
+          unzip -o PSYKHUSHKA_Godot4_Android_ready.zip -d . -x '.github/workflows/*'
           python3 scripts/patch_project.py
 
       - name: Install Java and Android export templates
