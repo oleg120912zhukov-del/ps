@@ -22,6 +22,7 @@ jobs:
         run: |
           unzip -o PSYKHUSHKA_Godot4_Android_ready.zip -d . -x '.github/workflows/*'
           python3 scripts/patch_project.py
+          ! grep -R -n -E "StereoPanner|_process_mode|if _fake_wall\\.visible:" psykhushka/autoload psykhushka/scripts
 
       - name: Install Java and Android export templates
         shell: bash
@@ -31,6 +32,10 @@ jobs:
           export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"
           export PATH="$JAVA_HOME/bin:$PATH"
           echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+          export ANDROID_HOME="/usr/lib/android-sdk"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+          sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-33" "build-tools;33.0.2"
           mkdir -p "$HOME/.local/share/godot/export_templates/4.3.stable" "$HOME/.config/godot" "$HOME/.android"
           curl -fL "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz" -o /tmp/godot-templates.tpz
           mkdir -p /tmp/godot-templates
